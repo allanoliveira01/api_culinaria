@@ -1,0 +1,51 @@
+import { DataTypes } from "sequelize";
+import { conn } from "../config/sequelize.js";
+
+const favoritosModel = conn.define(
+  "favoritos",
+  {
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+    },
+    usuarioId: {
+      type: DataTypes.UUID, 
+      allowNull: false,
+    },
+    receitaId: {
+      type: DataTypes.UUID, 
+      allowNull: false,
+    },
+    dataAdicionada: {
+      type: DataTypes.DATE,
+      allowNull: false,
+    },
+    categoria: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    observacoes: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+    },
+    prioridade: {
+      type: DataTypes.ENUM("baixa", "media", "alta"),
+      allowNull: false,
+      defaultValue: "media",
+    },
+    tentativasPreparo: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0,
+    },
+  },
+  {
+    tableName: "favoritos",
+    timestamps: true,
+    createdAt: "createdAt",
+    updatedAt: "updatedAt",
+  }
+);
+
+export default favoritosModel;
